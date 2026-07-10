@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* ── Light Theme (default) ── */
+:root {
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-light: #eef2ff;
+  --color-secondary: #f8fafc;
+  --color-accent: #06b6d4;
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-surface: #ffffff;
+  --color-bg: #f1f5f9;
+
+  /* Chart / tooltip / skeleton colors */
+  --color-chart-grid: #e2e8f0;
+  --color-chart-tick: #64748b;
+  --color-tooltip-bg: #ffffff;
+  --color-tooltip-border: #e2e8f0;
+  --color-skeleton: #e2e8f0;
+  --color-input-bg: #ffffff;
+  --color-overlay: rgba(0, 0, 0, 0.3);
+
+  /* Toast / status semantic colors */
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-success-text: #065f46;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fecaca;
+  --color-error-text: #991b1b;
+}
+
+/* ── Dark Theme ── */
+[data-theme="dark"] {
+  --color-primary: #818cf8;
+  --color-primary-hover: #6366f1;
+  --color-primary-light: #1e1b4b;
+  --color-secondary: #1e293b;
+  --color-accent: #22d3ee;
+  --color-danger: #f87171;
+  --color-success: #4ade80;
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --color-surface: #0f172a;
+  --color-bg: #020617;
+
+  --color-chart-grid: #334155;
+  --color-chart-tick: #94a3b8;
+  --color-tooltip-bg: #1e293b;
+  --color-tooltip-border: #334155;
+  --color-skeleton: #334155;
+  --color-input-bg: #1e293b;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+
+  --color-success-bg: #064e3b;
+  --color-success-border: #065f46;
+  --color-success-text: #6ee7b7;
+  --color-error-bg: #450a0a;
+  --color-error-border: #7f1d1d;
+  --color-error-text: #fca5a5;
+}
+
+/* ── Tailwind theme tokens referencing CSS variables ── */
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-light: var(--color-primary-light);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-danger: var(--color-danger);
+  --color-success: var(--color-success);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+  --color-surface: var(--color-surface);
+  --color-bg: var(--color-bg);
+}
+
+/* ── Base Styles ── */
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Smooth transitions for theme switches ── */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 0.15s;
+  transition-timing-function: ease;
+}
+
+/* ── Input / select / textarea dark mode overrides ── */
+input, select, textarea {
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}

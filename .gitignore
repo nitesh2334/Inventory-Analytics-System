@@ -1,0 +1,16 @@
+# Dependencies (Yeh folders sabse heavy hote hain, inko ignore karna hai)
+node_modules/
+client/node_modules/
+
+# Environment Variables (Tumhare database ka password security ke liye hide rahega)
+.env
+.env.local
+
+# Production Builds
+dist/
+build/
+
+# System Files
+.DS_Store
+Thumbs.db
+nul
